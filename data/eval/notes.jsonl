@@ -1,5 +1,5 @@
 {"id": "dm2_uncomplicated", "text": "55 y/o male with type 2 diabetes mellitus, well controlled on metformin. No retinopathy, nephropathy, or neuropathy. A1c 6.9%. Here for routine follow-up.", "gold_codes": ["E11.9"]}
-{"id": "dm2_kidney", "text": "62 y/o female with type 2 diabetes and chronic kidney disease stage 3. Creatinine 1.6. Diabetic nephropathy noted on last renal biopsy.", "gold_codes": ["E11.22", "N18.3"]}
+{"id": "dm2_kidney", "text": "62 y/o female with type 2 diabetes and chronic kidney disease stage 3. Creatinine 1.6. Diabetic nephropathy noted on last renal biopsy.", "gold_codes": ["E11.22", "N18.30"]}
 {"id": "dm2_neuropathy", "text": "70 y/o male with type 2 diabetes, complains of bilateral burning foot pain. Exam shows symmetric distal sensory loss consistent with diabetic polyneuropathy.", "gold_codes": ["E11.42"]}
 {"id": "dm1_uncomplicated", "text": "28 y/o female with type 1 diabetes mellitus since childhood, on insulin pump. No complications. A1c 7.1%.", "gold_codes": ["E10.9"]}
 {"id": "htn_simple", "text": "50 y/o male with essential hypertension, well controlled on lisinopril. BP 128/78 in clinic today.", "gold_codes": ["I10"]}
@@ -7,7 +7,7 @@
 {"id": "htn_ckd", "text": "71 y/o female with hypertension and stage 4 chronic kidney disease. BP 160/95 despite three agents.", "gold_codes": ["I12.9", "N18.4"]}
 {"id": "chf_reduced_ef", "text": "77 y/o male with heart failure with reduced ejection fraction (EF 32%). Complains of exertional dyspnea and bilateral leg edema. On furosemide and lisinopril.", "gold_codes": ["I50.22"]}
 {"id": "chf_preserved", "text": "82 y/o female with heart failure with preserved ejection fraction (EF 58%). History of hypertension and atrial fibrillation. Mild dyspnea on stairs.", "gold_codes": ["I50.32"]}
-{"id": "afib_persistent", "text": "66 y/o male with persistent atrial fibrillation on apixaban. Rate controlled with metoprolol. No symptoms today.", "gold_codes": ["I48.1"]}
+{"id": "afib_persistent", "text": "66 y/o male with persistent atrial fibrillation on apixaban. Rate controlled with metoprolol. No symptoms today.", "gold_codes": ["I48.19"]}
 {"id": "copd_exacerbation", "text": "64 y/o female, 40 pack-year smoker, with COPD presenting with 3 days of increased dyspnea, purulent sputum, and wheeze. Acute exacerbation of chronic obstructive lung disease.", "gold_codes": ["J44.1"]}
 {"id": "copd_uncomplicated", "text": "58 y/o male with COPD on tiotropium, stable. No exacerbation in the past year. FEV1 55% predicted.", "gold_codes": ["J44.9"]}
 {"id": "astma_uncomplicated", "text": "34 y/o female with mild persistent asthma, well controlled on an inhaled corticosteroid. No recent attacks.", "gold_codes": ["J45.30"]}
@@ -19,11 +19,11 @@
 {"id": "obesity", "text": "42 y/o female with obesity, BMI 38. Counseling on diet and exercise initiated.", "gold_codes": ["E66.01"]}
 {"id": "mdd_recurrent", "text": "45 y/o female with major depressive disorder, recurrent, moderate, currently in partial remission on sertraline.", "gold_codes": ["F33.2"]}
 {"id": "anxiety", "text": "30 y/o male with generalized anxiety disorder, managed with escitalopram and CBT. Functioning well.", "gold_codes": ["F41.1"]}
-{"id": "fall_fx_femoral", "text": "81 y/o female fell at home, sustained a left femoral neck fracture. Scheduled for hemiarthroplasty. Osteoporosis known.", "gold_codes": ["S72.02", "M81.0"]}
-{"id": "fx_distal_radius", "text": "9 y/o boy fell off a bike, closed fracture of the right distal radius. Treated in a cast.", "gold_codes": ["S52.501"]}
+{"id": "fall_fx_femoral", "text": "81 y/o female fell at home, sustained a left femoral neck fracture. Scheduled for hemiarthroplasty. Osteoporosis known.", "gold_codes": ["S72.002A", "M81.0"]}
+{"id": "fx_distal_radius", "text": "9 y/o boy fell off a bike, closed fracture of the right distal radius. Treated in a cast.", "gold_codes": ["S52.501A"]}
 {"id": "stroke_hemorrhagic", "text": "59 y/o male with acute onset right hemiparesis. CT shows left basal ganglia intracerebral hemorrhage. Hypertensive emergency.", "gold_codes": ["I61.5"]}
 {"id": "cad_angina", "text": "63 y/o male with coronary artery disease and stable angina on exertion. On aspirin and atorvastatin. Prior stent to LAD.", "gold_codes": ["I20.9"]}
-{"id": "hyperthyroid", "text": "39 y/o female with Graves disease, thyrotoxicosis. TSH suppressed, free T4 elevated. Started on methimazole.", "gold_codes": ["E05.0"]}
+{"id": "hyperthyroid", "text": "39 y/o female with Graves disease, thyrotoxicosis. TSH suppressed, free T4 elevated. Started on methimazole.", "gold_codes": ["E05.00"]}
 {"id": "hypothyroid", "text": "47 y/o female with primary hypothyroidism on levothyroxine. TSH normal today.", "gold_codes": ["E03.9"]}
 {"id": "gerd", "text": "52 y/o male with gastroesophageal reflux disease, occasional heartburn controlled with omeprazole PRN.", "gold_codes": ["K21.9"]}
 {"id": "tia", "text": "70 y/o male with transient episode of right arm weakness resolving in 20 minutes. Diagnosis: transient ischemic attack. Started on antiplatelet.", "gold_codes": ["G45.9"]}

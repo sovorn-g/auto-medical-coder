@@ -43,7 +43,10 @@ class MiniLMEmbedder:
 
         self.model = SentenceTransformer(model_name)
         # sentence-transformers renamed get_sentence_embedding_dimension -> get_embedding_dimension
-        dim_fn = getattr(self.model, "get_embedding_dimension", None) or self.model.get_sentence_embedding_dimension
+        dim_fn = (
+            getattr(self.model, "get_embedding_dimension", None)
+            or self.model.get_sentence_embedding_dimension
+        )
         self.dim = dim_fn()
 
     def embed(self, texts: list[str]) -> list[list[float]]:
