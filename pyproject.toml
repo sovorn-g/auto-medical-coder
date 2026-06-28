@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "auto-medical-coder"
+version = "0.1.0"
+description = "Grounded ICD-10-CM coding assistant: RAG-constrained code suggestion with evidence spans."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "clinical-ai-portfolio" }]
+dependencies = [
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "litellm>=1.40",        # provider-agnostic; claude/deepseek/etc via MODEL env
+    "pandas>=2.0",
+    "pyarrow>=15.0",        # parquet for the catalogue cache
+    "sentence-transformers>=2.7",
+    "chromadb>=0.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+]
+app = [
+    "streamlit>=1.33",
+]
+
+[project.scripts]
+code-note = "auto_medical_coder.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/auto_medical_coder"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra -q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::pydantic.warnings.PydanticDeprecatedSince20",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "eval", "app"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W", "C90"]
+ignore = ["E501"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 14
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint.isort]
+known-first-party = ["auto_medical_coder"]

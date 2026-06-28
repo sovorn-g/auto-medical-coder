@@ -1,0 +1,32 @@
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# build
+*.egg-info/
+dist/
+build/
+
+# data artefacts (catalogue built by ingest; index built on demand)
+data/icd10cm_catalogue.parquet
+data/chroma/
+*.gif
+
+# os
+.DS_Store
+
+# pi agent runtime state
+.pi/
+
+# but DO keep the eval notes (Tier B synthetic, committed)
+!data/eval/notes.jsonl
