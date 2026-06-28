@@ -1,6 +1,6 @@
 """Auto Medical Coder — grounded ICD-10-CM coding assistant.
 
-Public API: ``auto_medical_coder.code``.
+Public API: ``auto_medical_coder.code`` and ``auto_medical_coder.code_result``.
 
 Design in one paragraph: a clinical note is (1) understood as a set of candidate concepts,
 (2) each concept retrieves real ICD-10-CM codes from a local embedding index of the catalogue,
@@ -11,14 +11,20 @@ honest headline is retrieval recall + grounded-vs-baseline accuracy (see eval/RE
 
 from auto_medical_coder.models import CodeSuggestion, CodingResult, EvidenceSpan
 
-__all__ = ["code", "CodeSuggestion", "CodingResult", "EvidenceSpan"]
+__all__ = [
+    "code",
+    "code_result",
+    "CodeSuggestion",
+    "CodingResult",
+    "EvidenceSpan",
+]
 __version__ = "0.1.0"
 
 
 def __getattr__(name: str):
-    # Lazy: ``code`` pulls the full RAG pipeline (and torch/chroma) only when requested.
-    if name == "code":
-        from auto_medical_coder.coder import code
+    # Lazy: importing the package must not pull torch/chroma/litellm.
+    if name in {"code", "code_result"}:
+        from auto_medical_coder import coder
 
-        return code
+        return getattr(coder, name)
     raise AttributeError(name)
