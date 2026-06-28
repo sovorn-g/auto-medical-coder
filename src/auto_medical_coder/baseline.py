@@ -58,28 +58,23 @@ def baseline_code(
 
 
 def _to_suggestions(raws: list[RawSuggestion], note: str) -> list[CodeSuggestion]:
-    items: list[tuple[CodeSuggestion, float]] = []
-    for r in raws:
+    # sort by confidence desc first so we can assign rank 1..N at construction
+    raws = sorted(raws, key=lambda r: r.confidence, reverse=True)
+    out: list[CodeSuggestion] = []
+    for rank, r in enumerate(raws, start=1):
         code = r.code.strip()
         quote = r.quote.strip()
         start = note.find(quote) if quote else -1
         ev = EvidenceSpan(quote=quote, start=start, end=(start + len(quote)) if start >= 0 else -1)
-        items.append(
-            (
-                CodeSuggestion(
-                    code=code,
-                    description=r.description,
-                    confidence=r.confidence,
-                    evidence=ev,
-                ),
-                r.confidence,
+        out.append(
+            CodeSuggestion(
+                code=code,
+                description=r.description,
+                confidence=r.confidence,
+                evidence=ev,
+                rank=rank,
             )
         )
-    # sort by confidence desc; assign rank 1..N
-    items.sort(key=lambda t: t[1], reverse=True)
-    out: list[CodeSuggestion] = []
-    for rank, (sug, _conf) in enumerate(items, start=1):
-        out.append(sug.model_copy(update={"rank": rank}))
     return out
 
 

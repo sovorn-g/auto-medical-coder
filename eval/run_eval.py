@@ -34,7 +34,8 @@ from auto_medical_coder.models import CodingResult  # noqa: E402
 
 log = logging.getLogger("run_eval")
 
-EVAL_PATH = Path(__file__).resolve().parents[1] / "data" / "eval" / "notes.jsonl"
+EVAL_NOTES_DIR = Path(__file__).resolve().parents[1] / "data" / "eval"
+EVAL_PATH = EVAL_NOTES_DIR / "notes.jsonl"
 REPORT_PATH = Path(__file__).resolve().parent / "REPORT.md"
 
 
@@ -72,27 +73,72 @@ def _get_coder(mode: str):
     raise ValueError(f"unknown mode: {mode}")
 
 
-def run_mode(mode: str, notes: list[dict], *, limit: int | None = None) -> ModeResult:
-    coder = _get_coder(mode)
+def _cache_path(mode: str) -> Path:
+    return EVAL_NOTES_DIR / f"{mode}_predictions.jsonl"
+
+
+def _load_cache(mode: str) -> dict[str, list[str]]:
+    p = _cache_path(mode)
+    if not p.exists():
+        return {}
+    out: dict[str, list[str]] = {}
+    for line in p.read_text().splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        rec = json.loads(line)
+        out[rec["id"]] = rec["preds"]
+    return out
+
+
+def _save_cache(mode: str, preds_by_id: dict[str, list[str]]) -> None:
+    p = _cache_path(mode)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("w") as f:
+        for nid, preds in preds_by_id.items():
+            f.write(json.dumps({"id": nid, "preds": preds}) + "\n")
+
+
+def run_mode(
+    mode: str,
+    notes: list[dict],
+    *,
+    limit: int | None = None,
+    refresh: bool = False,
+) -> ModeResult:
     catalogue = set(load_catalogue()["code"].tolist())
+    cache = {} if refresh else _load_cache(mode)
+    use_cache = bool(cache)
+    if use_cache:
+        coder = None
+        log.info("[%s] using cached predictions from %s", mode, _cache_path(mode))
+    else:
+        coder = _get_coder(mode)
     cases_exact: list[tuple[list[str], list[str]]] = []
     cases_cat: list[tuple[list[str], list[str]]] = []
     preds_per_note: list[list[str]] = []
+    preds_by_id: dict[str, list[str]] = {}
     n_pred_total = 0
     n = 0
     items = notes if limit is None else notes[:limit]
     for note in items:
         nid = note["id"]
-        text = note["text"]
         gold = note["gold_codes"]
-        result: CodingResult = coder(text, note_id=nid)
-        preds = [s.code for s in result.suggestions]
+        if use_cache and nid in cache:
+            preds = cache[nid]
+        else:
+            assert coder is not None
+            result: CodingResult = coder(note["text"], note_id=nid)
+            preds = [s.code for s in result.suggestions]
+            log.info("[%s] %s: %d preds / %d gold", mode, nid, len(preds), len(gold))
+        preds_by_id[nid] = preds
         n_pred_total += len(preds)
         preds_per_note.append(preds)
         cases_exact.append((preds, gold))
         cases_cat.append((preds, gold))
         n += 1
-        log.info("[%s] %s: %d preds / %d gold", mode, nid, len(preds), len(gold))
+    if not use_cache:
+        _save_cache(mode, preds_by_id)
 
     agg_exact = metrics.aggregate(cases_exact, granularity=metrics.EXACT)
     agg_cat = metrics.aggregate(cases_cat, granularity=metrics.CATEGORY)
@@ -145,6 +191,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["baseline", "rag", "both"], default="both")
     ap.add_argument("--limit", type=int, default=None, help="limit notes (for smoke runs)")
+    ap.add_argument(
+        "--refresh", action="store_true", help="ignore cached predictions; re-run the coder"
+    )
     ap.add_argument("--report", type=Path, default=REPORT_PATH)
     ap.add_argument("--log-level", default="INFO")
     args = ap.parse_args()
@@ -157,7 +206,7 @@ def main() -> int:
     results: list[ModeResult] = []
     for m in modes:
         log.info("=== running mode: %s ===", m)
-        results.append(run_mode(m, notes, limit=args.limit))
+        results.append(run_mode(m, notes, limit=args.limit, refresh=args.refresh))
 
     report = render_report(results)
     args.report.write_text(report)
